@@ -1,0 +1,61 @@
+<!-- 题库页面 -->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索题目、分类..."
+      placeholder-class="search-placeholder"
+      value="{{searchKeyword}}"
+      bindinput="onSearch"
+    />
+    <view class="search-icon">🔍</view>
+  </view>
+
+  <!-- 难度筛选 -->
+  <view class="filter-section">
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-group">
+        <view 
+          wx:for="{{levelOptions}}"
+          wx:key="id"
+          class="filter-item {{currentLevel === item.id ? 'active' : ''}}"
+          bindtap="switchLevel"
+          data-level="{{item.id}}"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 题目列表 -->
+  <view class="question-list">
+    <view 
+      class="question-item"
+      wx:for="{{filteredQuestions}}"
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="question-top">
+        <text class="question-title">{{item.title}}</text>
+        <view class="level-badge level-{{item.level}}">
+          <text>{{item.level === 'beginner' ? '初级' : item.level === 'intermediate' ? '中级' : '高级'}}</text>
+        </view>
+      </view>
+      <text class="question-content">{{item.content}}</text>
+      <view class="question-footer">
+        <text class="category-tag">{{item.category}}</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredQuestions.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无相关题目</text>
+      <text class="empty-hint">换个关键词试试</text>
+    </view>
+  </view>
+</view>

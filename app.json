@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/question-bank/question-bank",
+    "pages/question-detail/question-detail",
+    "pages/exam/exam",
+    "pages/interview/interview",
+    "pages/update/update",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#000000",
+    "navigationBarTitleText": "Java面试备考",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#000000"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#FFFFFF",
+    "backgroundColor": "#000000",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/question-bank/question-bank",
+        "text": "题库",
+        "iconPath": "images/book.png",
+        "selectedIconPath": "images/book-active.png"
+      },
+      {
+        "pagePath": "pages/exam/exam",
+        "text": "笔试",
+        "iconPath": "images/exam.png",
+        "selectedIconPath": "images/exam-active.png"
+      },
+      {
+        "pagePath": "pages/interview/interview",
+        "text": "面试",
+        "iconPath": "images/mic.png",
+        "selectedIconPath": "images/mic-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

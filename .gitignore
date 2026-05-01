@@ -1,0 +1,17 @@
+# 微信开发者工具个人配置
+project.private.config.json
+
+# 依赖目录
+node_modules/
+miniprogram_npm/
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 开发记录（含个人信息）
+开发与调试记录.md
+
+# Python 脚本（生成图标用的辅助工具）
+generate_icons.py

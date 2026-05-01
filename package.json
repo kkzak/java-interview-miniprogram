@@ -1,0 +1,19 @@
+{
+  "name": "java-interview-miniprogram",
+  "version": "1.0.0",
+  "description": "Java面试备考小程序 - 虚无主义设计风格",
+  "main": "app.js",
+  "scripts": {
+    "dev": "miniprogram develop",
+    "build": "miniprogram build"
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "java",
+    "interview"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

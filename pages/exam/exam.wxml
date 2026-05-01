@@ -1,0 +1,225 @@
+<!-- 模拟笔试页面 -->
+<wxs module="examUtils">
+module.exports = {
+  formatTime: function(seconds) {
+    if (!seconds || seconds <= 0) return '00:00';
+    var mins = Math.floor(seconds / 60);
+    var secs = seconds % 60;
+    return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+  }
+}
+</wxs>
+<view class="container">
+
+  <!-- 配置状态 -->
+  <view wx:if="{{status === 'config'}}">
+    <view class="nav-back-bar" bindtap="goBackHome">
+      <text class="nav-back-icon">←</text>
+      <text class="nav-back-text">返回</text>
+    </view>
+    <view class="page-header">
+      <text class="title">模拟笔试</text>
+      <text class="subtitle">限时成套试卷，检验学习成果</text>
+    </view>
+
+    <!-- 难度选择 -->
+    <view class="config-section">
+      <text class="config-label">选择题库难度</text>
+      <view class="config-options">
+        <view 
+          class="config-btn {{config.level === 'beginner' ? 'active' : ''}}"
+          bindtap="setLevel"
+          data-level="beginner"
+        >
+          <text>初级</text>
+        </view>
+        <view 
+          class="config-btn {{config.level === 'intermediate' ? 'active' : ''}}"
+          bindtap="setLevel"
+          data-level="intermediate"
+        >
+          <text>中级</text>
+        </view>
+        <view 
+          class="config-btn {{config.level === 'advanced' ? 'active' : ''}}"
+          bindtap="setLevel"
+          data-level="advanced"
+        >
+          <text>高级</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时长选择 -->
+    <view class="config-section">
+      <text class="config-label">选择时长</text>
+      <view class="config-options">
+        <view 
+          class="config-btn {{config.duration === 30 ? 'active' : ''}}"
+          bindtap="setDuration"
+          data-duration="30"
+        >
+          <text>30分钟</text>
+        </view>
+        <view 
+          class="config-btn {{config.duration === 45 ? 'active' : ''}}"
+          bindtap="setDuration"
+          data-duration="45"
+        >
+          <text>45分钟</text>
+        </view>
+        <view 
+          class="config-btn {{config.duration === 60 ? 'active' : ''}}"
+          bindtap="setDuration"
+          data-duration="60"
+        >
+          <text>60分钟</text>
+        </view>
+        <view 
+          class="config-btn {{config.duration === 90 ? 'active' : ''}}"
+          bindtap="setDuration"
+          data-duration="90"
+        >
+          <text>90分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 试卷预览 -->
+    <view class="preview-card">
+      <view class="preview-info">
+        <text class="preview-title">试卷预览</text>
+        <view class="preview-detail">
+          <view class="preview-item">
+            <text class="preview-label">题目数量</text>
+            <text class="preview-value">{{config.questionCount}} 题</text>
+          </view>
+          <view class="preview-item">
+            <text class="preview-label">答题时长</text>
+            <text class="preview-value">{{config.duration}} 分钟</text>
+          </view>
+          <view class="preview-item">
+            <text class="preview-label">题型</text>
+            <text class="preview-value">选择/简答</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 开始按钮 -->
+    <view class="start-btn" bindtap="startExam">
+      <text>开始笔试</text>
+    </view>
+  </view>
+
+  <!-- 答题状态 -->
+  <view wx:if="{{status === 'examing'}}">
+    <!-- 顶部状态栏 -->
+    <view class="exam-header">
+      <view class="nav-back-bar" bindtap="goBackConfig">
+        <text class="nav-back-icon">←</text>
+        <text class="nav-back-text">退出</text>
+      </view>
+      <view class="time-display">
+        <text class="time-icon">⏱️</text>
+        <text class="time-text">{{examUtils.formatTime(timeLeft)}}</text>
+      </view>
+      <view class="progress-display">
+        <text>{{currentIndex + 1}}</text>
+        <text class="progress-divider">/</text>
+        <text>{{questions.length}}</text>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / questions.length * 100}}%"></view>
+    </view>
+
+    <!-- 题目卡片 -->
+    <view class="question-card" wx:if="{{questions[currentIndex]}}">
+      <view class="question-meta">
+        <view class="level-tag level-{{questions[currentIndex].level}}">
+          {{questions[currentIndex].level === 'beginner' ? '初级' : questions[currentIndex].level === 'intermediate' ? '中级' : '高级'}}
+        </view>
+        <text class="question-category">{{questions[currentIndex].category}}</text>
+      </view>
+      <text class="question-title">{{questions[currentIndex].title}}</text>
+      <text class="question-content">{{questions[currentIndex].content}}</text>
+    </view>
+
+    <!-- 答题区域 -->
+    <view class="answer-area">
+      <view class="answer-prompt">
+        <text>请在下方作答：</text>
+      </view>
+      <textarea
+        class="answer-input"
+        placeholder="输入你的答案..."
+        placeholder-class="answer-placeholder"
+        bindinput="selectAnswer"
+        value="{{currentAnswer}}"
+        auto-height="{{true}}"
+        cursor-spacing="20"
+        always-embed="{{true}}"
+        adjust-position="{{false}}"
+      ></textarea>
+    </view>
+
+    <!-- 底部导航 -->
+    <view class="exam-footer">
+      <view class="nav-btn" bindtap="prevQuestion">
+        <text>上一题</text>
+      </view>
+      <view class="submit-btn" bindtap="submitExam">
+        <text>提交试卷</text>
+      </view>
+      <view class="nav-btn" bindtap="nextQuestion">
+        <text>下一题</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完成状态 -->
+  <view wx:if="{{status === 'finished'}}">
+    <view class="result-card">
+      <text class="result-icon">🎉</text>
+      <text class="result-title">笔试完成</text>
+
+      <view class="score-display">
+        <text class="score-num">{{score}}</text>
+        <text class="score-unit">分</text>
+      </view>
+
+      <view class="result-stats">
+        <view class="stat-item correct">
+          <text class="stat-num">{{correctCount}}</text>
+          <text class="stat-label">正确</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item wrong">
+          <text class="stat-num">{{wrongCount}}</text>
+          <text class="stat-label">错误</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item total">
+          <text class="stat-num">{{questions.length}}</text>
+          <text class="stat-label">总题</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="result-actions">
+      <view class="action-btn primary" bindtap="restartExam">
+        <text>再来一次</text>
+      </view>
+      <view class="action-btn secondary" bindtap="goToQuestionBank">
+        <text>查看解析</text>
+      </view>
+      <view class="action-btn secondary" bindtap="goBackHome">
+        <text>返回首页</text>
+      </view>
+    </view>
+  </view>
+
+</view>

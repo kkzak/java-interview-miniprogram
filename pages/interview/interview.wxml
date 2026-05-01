@@ -1,0 +1,207 @@
+<!-- 模拟面试页面 -->
+<wxs module="interviewUtils">
+module.exports = {
+  contains: function(arr, item) {
+    if (!arr || !arr.length) return false;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === item) return true;
+    }
+    return false;
+  }
+}
+</wxs>
+<view class="container">
+
+  <!-- 配置状态 -->
+  <view wx:if="{{status === 'config'}}">
+    <view class="nav-back-bar" bindtap="goBackHome">
+      <text class="nav-back-icon">←</text>
+      <text class="nav-back-text">返回</text>
+    </view>
+    <view class="page-header">
+      <text class="title">全真模拟面试</text>
+      <text class="subtitle">语音/文字双模式，真实面试体验</text>
+    </view>
+
+    <!-- 技术栈选择 -->
+    <view class="config-section">
+      <text class="config-label">技术栈深度</text>
+      <view class="tech-stack">
+        <view 
+          wx:for="{{techStack}}"
+          wx:key="item"
+          class="tech-item {{interviewUtils.contains(selectedTech, item) ? 'active' : ''}}"
+          bindtap="toggleTech"
+          data-tech="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 面试轮次 -->
+    <view class="config-section">
+      <text class="config-label">面试轮次</text>
+      <view class="round-options">
+        <view 
+          wx:for="{{rounds}}"
+          wx:key="item"
+          class="round-item {{selectedRound === item ? 'active' : ''}}"
+          bindtap="selectRound"
+          data-round="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 面试模式 -->
+    <view class="config-section">
+      <text class="config-label">面试模式</text>
+      <view class="mode-options">
+        <view 
+          class="mode-item {{interviewMode === 'voice' ? 'active' : ''}}"
+          bindtap="selectMode"
+          data-mode="voice"
+        >
+          <text class="mode-icon">🎤</text>
+          <text class="mode-name">语音面试</text>
+          <text class="mode-desc">语音转文字</text>
+        </view>
+        <view 
+          class="mode-item {{interviewMode === 'text' ? 'active' : ''}}"
+          bindtap="selectMode"
+          data-mode="text"
+        >
+          <text class="mode-icon">💬</text>
+          <text class="mode-name">文字面试</text>
+          <text class="mode-desc">自由输入</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 开始按钮 -->
+    <view class="start-btn" bindtap="startInterview">
+      <text>🚀 开始模拟面试</text>
+    </view>
+  </view>
+
+  <!-- 面试状态 -->
+  <view wx:if="{{status === 'interview'}}">
+    <!-- 顶部进度 -->
+    <view class="interview-header">
+      <view class="nav-back-bar" bindtap="goBackConfig">
+        <text class="nav-back-icon">←</text>
+        <text class="nav-back-text">退出</text>
+      </view>
+      <view class="round-info">
+        <text class="round-name">{{selectedRound}}</text>
+        <text class="progress-text">{{questionIndex + 1}} / {{questions.length}}</text>
+      </view>
+    </view>
+
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(questionIndex + 1) / questions.length * 100}}%"></view>
+    </view>
+
+    <!-- 题目卡片 -->
+    <view class="question-card">
+      <view class="question-meta">
+        <view class="category-tag">{{currentQuestion.category}}</view>
+        <text class="question-type">技术问答</text>
+      </view>
+      <text class="question-text">{{currentQuestion.question}}</text>
+    </view>
+
+    <!-- 回答区域 -->
+    <view class="answer-section">
+      <view class="answer-prompt">
+        <text>请组织你的回答：</text>
+      </view>
+      <textarea
+        class="answer-input"
+        placeholder="输入你的回答..."
+        placeholder-class="answer-placeholder"
+        value="{{userAnswer}}"
+        bindinput="onAnswerInput"
+        auto-height="{{true}}"
+        cursor-spacing="20"
+        always-embed="{{true}}"
+        adjust-position="{{false}}"
+      ></textarea>
+      <view class="answer-tips">
+        <text>💡 提示：结合实际项目经验回答效果更好</text>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn" bindtap="submitAnswer">
+      <text>{{questionIndex < questions.length - 1 ? '下一题' : '完成面试'}}</text>
+    </view>
+  </view>
+
+  <!-- 结果页面 -->
+  <view wx:if="{{status === 'result'}}">
+    <view class="result-card">
+      <text class="result-icon">📊</text>
+      <text class="result-title">面试评估报告</text>
+
+      <!-- 综合分数 -->
+      <view class="overall-score">
+        <text class="score-num">{{evaluation.overallScore}}</text>
+        <text class="score-label">综合得分</text>
+      </view>
+
+      <!-- 分项得分 -->
+      <view class="score-details">
+        <view class="score-item">
+          <text class="score-item-label">技术深度</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{evaluation.technicalScore}}%"></view>
+          </view>
+          <text class="score-item-value">{{evaluation.technicalScore}}</text>
+        </view>
+        <view class="score-item">
+          <text class="score-item-label">表达能力</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{evaluation.expressionScore}}%"></view>
+          </view>
+          <text class="score-item-value">{{evaluation.expressionScore}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 优势分析 -->
+    <view class="analysis-card">
+      <text class="analysis-title">💪 优势</text>
+      <view class="analysis-list">
+        <text wx:for="{{evaluation.strengths}}" wx:key="item" class="analysis-item">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 劣势分析 -->
+    <view class="analysis-card">
+      <text class="analysis-title">📝 待改进</text>
+      <view class="analysis-list">
+        <text wx:for="{{evaluation.weaknesses}}" wx:key="item" class="analysis-item">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 建议 -->
+    <view class="suggestion-card">
+      <text class="suggestion-icon">💡</text>
+      <text class="suggestion-text">{{evaluation.suggestions}}</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="result-actions">
+      <view class="action-btn primary" bindtap="restartInterview">
+        <text>再来一次</text>
+      </view>
+      <view class="action-btn secondary" bindtap="goBackHome">
+        <text>返回首页</text>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,95 @@
+<!-- 知识更新页面 -->
+<view class="container">
+  <view class="page-header">
+    <text class="title">知识库更新</text>
+    <text class="subtitle">手动触发离线下载，保持内容常新</text>
+  </view>
+
+  <!-- 版本信息卡片 -->
+  <view class="version-card">
+    <view class="version-info">
+      <view class="version-item">
+        <text class="version-label">本地版本</text>
+        <text class="version-value">{{localVersion}}</text>
+      </view>
+      <view class="version-divider"></view>
+      <view class="version-item">
+        <text class="version-label">最新版本</text>
+        <text class="version-value latest">{{latestVersion}}</text>
+      </view>
+      <view class="version-divider"></view>
+      <view class="version-item">
+        <text class="version-label">上次更新</text>
+        <text class="version-value">{{lastUpdateTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 更新内容 -->
+  <view class="update-content">
+    <text class="section-title">待更新内容</text>
+
+    <view class="content-list">
+      <view 
+        class="content-item"
+        wx:for="{{updateContent}}"
+        wx:key="type"
+      >
+        <view class="content-icon">
+          <text wx:if="{{item.type === 'question'}}">📝</text>
+          <text wx:if="{{item.type === 'article'}}">📚</text>
+          <text wx:if="{{item.type === 'exam'}}">📋</text>
+        </view>
+        <view class="content-info">
+          <text class="content-name">{{item.name}}</text>
+          <text class="content-count">+{{item.count}}项</text>
+        </view>
+        <view class="content-version">
+          <text>{{item.version}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下载进度 -->
+  <view class="download-section" wx:if="{{updateStatus === 'downloading'}}">
+    <view class="download-info">
+      <text class="download-label">下载中...</text>
+      <text class="download-progress">{{downloadProgressInt}}%</text>
+    </view>
+    <view class="download-bar">
+      <view class="download-fill" style="width: {{downloadProgress}}%"></view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <view 
+      class="action-btn primary"
+      bindtap="startDownload"
+      wx:if="{{updateStatus === 'idle' || updateStatus === 'finished'}}"
+    >
+      <text wx:if="{{updateStatus === 'idle'}}">⬇️ 手动触发更新</text>
+      <text wx:if="{{updateStatus === 'finished'}}">✓ 更新完成</text>
+    </view>
+
+    <view 
+      class="action-btn checking"
+      wx:if="{{updateStatus === 'checking'}}"
+    >
+      <text>检查中...</text>
+    </view>
+
+    <view class="action-btn secondary" bindtap="clearCache">
+      <text>清除本地缓存</text>
+    </view>
+  </view>
+
+  <!-- 离线说明 -->
+  <view class="offline-tip">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">
+      完全离线使用：下载更新后，应用可在无网络环境下正常使用所有功能，包括题库浏览、模拟笔试和模拟面试。
+    </text>
+  </view>
+</view>

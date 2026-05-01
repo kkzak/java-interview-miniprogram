@@ -1,0 +1,107 @@
+<!-- 首页 - 虚无主义风格 -->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">Java 面试备考</text>
+    <text class="subtitle">专注 · 沉浸 · 突破</text>
+  </view>
+
+  <!-- 学习路径选择 -->
+  <view class="path-selector">
+    <text class="section-title">选择学习方向</text>
+    <view class="path-buttons">
+      <view 
+        class="path-btn {{learningPath === 'intermediate' ? 'active' : ''}}"
+        bindtap="switchPath"
+        data-path="intermediate"
+      >
+        <text>中级</text>
+        <text class="path-desc">巩固基础</text>
+      </view>
+      <view 
+        class="path-btn {{learningPath === 'advanced' ? 'active' : ''}}"
+        bindtap="switchPath"
+        data-path="advanced"
+      >
+        <text>高级</text>
+        <text class="path-desc">冲刺高薪</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-card">
+    <view class="stats-title">题库统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.total}}</text>
+        <text class="stat-label">总题数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.beginner}}</text>
+        <text class="stat-label">初级</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.intermediate}}</text>
+        <text class="stat-label">中级</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.advanced}}</text>
+        <text class="stat-label">高级</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心功能入口 -->
+  <view class="features">
+    <text class="section-title">核心功能</text>
+    <view class="feature-grid">
+      <view class="feature-item" bindtap="goToQuestionBank">
+        <text class="feature-icon">📚</text>
+        <text class="feature-name">智能题库</text>
+        <text class="feature-desc">分级刷题</text>
+      </view>
+      <view class="feature-item" bindtap="goToExam">
+        <text class="feature-icon">✍️</text>
+        <text class="feature-name">模拟笔试</text>
+        <text class="feature-desc">限时演练</text>
+      </view>
+      <view class="feature-item" bindtap="goToInterview">
+        <text class="feature-icon">🎤</text>
+        <text class="feature-name">模拟面试</text>
+        <text class="feature-desc">语音练习</text>
+      </view>
+      <view class="feature-item" bindtap="goToUpdate">
+        <text class="feature-icon">🔄</text>
+        <text class="feature-name">知识更新</text>
+        <text class="feature-desc">离线下载</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近练习 -->
+  <view class="recent-section">
+    <view class="section-header">
+      <text class="section-title">推荐题目</text>
+      <text class="more-link" bindtap="goToQuestionBank">查看全部</text>
+    </view>
+    <view 
+      class="question-card"
+      wx:for="{{recentQuestions}}"
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="question-header">
+        <text class="question-title">{{item.title}}</text>
+        <view class="level-tag level-{{item.level}}">
+          <text>{{item.level === 'beginner' ? '初级' : item.level === 'intermediate' ? '中级' : '高级'}}</text>
+        </view>
+      </view>
+      <text class="question-category">{{item.category}}</text>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view style="height: 200rpx;"></view>
+</view>

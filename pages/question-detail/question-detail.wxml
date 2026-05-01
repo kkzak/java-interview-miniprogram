@@ -1,0 +1,52 @@
+<!-- 题目详情页 -->
+<view class="container" wx:if="{{question}}">
+  <!-- 题目头部 -->
+  <view class="question-header">
+    <view class="header-top">
+      <view class="level-tag level-{{question.level}}">
+        <text>{{question.level === 'beginner' ? '初级' : question.level === 'intermediate' ? '中级' : '高级'}}</text>
+      </view>
+      <view class="category-tag">{{question.category}}</view>
+    </view>
+    <text class="question-title">{{question.title}}</text>
+  </view>
+
+  <!-- 题目内容 -->
+  <view class="question-content">
+    <text class="content-text">{{question.content}}</text>
+  </view>
+
+  <!-- 答案区域 -->
+  <view class="answer-section">
+    <view class="answer-header">
+      <text class="answer-label">参考答案</text>
+      <view class="answer-actions">
+        <view class="action-btn" bindtap="toggleCollect">
+          <text>{{collected ? '❤️' : '🤍'}}</text>
+        </view>
+        <view class="action-btn" bindtap="copyAnswer">
+          <text>📋</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 查看答案按钮 -->
+    <view 
+      class="show-answer-btn {{showAnswer ? 'active' : ''}}"
+      bindtap="toggleAnswer"
+      wx:if="{{!showAnswer}}"
+    >
+      <text>点击查看答案</text>
+    </view>
+
+    <!-- 答案内容 -->
+    <view class="answer-content" wx:if="{{showAnswer}}">
+      <text class="answer-text">{{question.answer}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{!question}}">
+  <text>加载中...</text>
+</view>
